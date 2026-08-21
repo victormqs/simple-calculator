@@ -6,18 +6,16 @@ public class SimpleCalculator {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        System.out.println("Digite o primeiro valor: ");
+        System.out.print("Digite o primeiro valor: ");
         double number1 = readValidNumber(sc);
 
-        System.out.println("Digite o segundo valor: ");
+        System.out.print("Digite o segundo valor: ");
         double number2 = readValidNumber(sc);
 
-        System.out.println("Digite a operação ( + - / x ): ");
-        sc.nextLine();
-        String operation = sc.nextLine();
+        System.out.print("Digite a operação ( + - / x ): ");
+        String operation = readValidOperation(sc);
 
         double result = 0;
-
         switch (operation){
             case "+":
                 result = sum(number1,number2);
@@ -35,7 +33,7 @@ public class SimpleCalculator {
                 result = divide(number1, number2);
                 break;
 
-            case "x":
+            case "x", "X":
                 result = multiply(number1, number2);
                 break;
 
@@ -47,12 +45,31 @@ public class SimpleCalculator {
     }
 
 
-    public static double readValidNumber(Scanner sc){
-        while (!sc.hasNextDouble()) {
-            sc.nextLine();
-            System.out.println("Digite um valor válido: ");
+    public static String readValidOperation (Scanner sc) {
+        while (true) {
+            String input = sc.nextLine();
+
+            switch (input) {
+                case "+", "-", "/", "x", "X":
+                    return input;
+                default:
+                    System.out.print("Digite uma operação válida ( + - / x ): ");
+            }
         }
-        return sc.nextDouble();
+    }
+
+
+
+    public static double readValidNumber(Scanner sc){
+        while (true){
+            String input = sc.nextLine().replace(",",".");
+
+            try {
+                return Double.parseDouble(input);
+            } catch (NumberFormatException e){
+                System.out.println("Digite um número válido: ");
+            }
+        }
     }
 
 
