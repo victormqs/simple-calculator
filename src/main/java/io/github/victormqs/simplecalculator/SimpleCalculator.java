@@ -15,42 +15,47 @@ public class SimpleCalculator {
         System.out.print("Digite a operação ( + - / x ): ");
         String operation = readValidOperation(sc);
 
-        double result = 0;
-        switch (operation){
-            case "+":
-                result = sum(number1,number2);
-                break;
-
-            case "-":
-                 result = subtract(number1, number2);
-                 break;
-
-            case "/":
-                if (number2 == 0){
-                    System.out.println("INDEFINIDO");
-                    return;
-                }
-                result = divide(number1, number2);
-                break;
-
-            case "x", "X":
-                result = multiply(number1, number2);
-                break;
-
-            default:
-                System.out.println("Operação inválida");
-                return;
+        try {
+            double result = calculate(number1, number2, operation);
+            System.out.println(result);
+        } catch(ArithmeticException e){
+            System.out.println("INDEFINIDO: " + e.getMessage());
         }
-        System.out.println(result);
     }
 
 
-    public static String readValidOperation (Scanner sc) {
+    public static double calculate(double n1, double n2, String operation){
+        double result = 0;
+        switch (operation){
+            case "+":
+                result = sum(n1,n2);
+                break;
+
+            case "-":
+                result = subtract(n1, n2);
+                break;
+
+            case "/":
+                if (n2 == 0){
+                    throw new ArithmeticException("Divisão por zero é indefinida");
+                }
+                result = divide(n1, n2);
+                break;
+
+            case "x", "X", "*":
+                result = multiply(n1, n2);
+                break;
+        }
+        return result;
+    }
+
+
+    public static String readValidOperation(Scanner sc) {
         while (true) {
             String input = sc.nextLine();
 
             switch (input) {
-                case "+", "-", "/", "x", "X":
+                case "+", "-", "/", "x", "X", "*":
                     return input;
                 default:
                     System.out.print("Digite uma operação válida ( + - / x ): ");
